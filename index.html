@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>给你的礼物</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background: linear-gradient(180deg, #ff6b9d 0%, #ee5a6f 50%, #c44569 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .scroll-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+            font-weight: 600;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        #photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 30px;
+            margin: 25px auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            border: 8px solid rgba(255, 255, 255, 0.4);
+            animation: scaleIn 0.8s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #typing {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin: 30px 0;
+            white-space: pre-wrap;
+            font-weight: 500;
+            letter-spacing: 1px;
+            min-height: 150px;
+        }
+
+        #days {
+            font-size: 1.5em;
+            margin: 25px 0;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .music-btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            color: white;
+            padding: 12px 35px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            animation: fall linear forwards;
+            color: #fff;
+            font-size: 2em;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        audio {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px 40px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>� 想你呢</h1>
+        <img id="photo" src="lover.jpg" alt="我们的照片">
+        <div id="typing"></div>
+        <div id="days"></div>
+        <button class="music-btn" onclick="playMusic()">🎵 放给你听</button>
+    </div>
+
+    <div class="footer">
+        <p>— 永远爱你 ❤️ —</p>
+    </div>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 防止微信内缩放
+        document.addEventListener('touchmove', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, false);
+
+        // ======================
+        // 打字机文字
+        // ======================
+
+        const text = `
+亲爱的：
+
+遇见你之后，
+我的世界开始闪闪发光。
+
+感谢你一直陪着我，
+让每一天都变得有意义。
+
+希望未来的每一个520，
+都能和你一起度过 ❤️
+`;
+
+        let index = 0;
+
+        function typingEffect() {
+            if (index < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typingEffect, 80);
+            }
+        }
+
+        // 延迟开始打字效果
+        setTimeout(typingEffect, 500);
+
+        // ======================
+        // 恋爱天数计算
+        // ======================
+
+        const startDate = new Date("2025-08-26");
+        const now = new Date();
+
+        const diff = now - startDate;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        document.getElementById("days").innerHTML =
+            `我们已经在一起 ${days} 天啦 ✨`;
+
+        // ======================
+        // 飘落爱心
+        // ======================
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = Math.random() * 25 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 4 + 5 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // ======================
+        // 播放音乐
+        // ======================
+
+        function playMusic() {
+            const music = document.getElementById("music");
+            if (music.paused) {
+                music.play().catch(function(error) {
+                    alert('音乐播放失败，请检查 music.mp3 文件是否存在');
+                });
+            } else {
+                music.pause();
+            }
+        }
+
+        // 自动播放（某些浏览器可能不支持）
+        window.addEventListener('touchstart', function() {
+            const music = document.getElementById("music");
+            if (music.paused) {
+                music.play().catch(function(error) {
+                    console.log('自动播放失败，用户需要手动点击');
+                });
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>
